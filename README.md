@@ -4,7 +4,7 @@
 
 适用于智简魔方业务系统 V10 10.7.5。可独立使用，无需购买 DCIM。分配仅登记归属，不向设备下发配置，产品终止后需手动回收。
 
-[GitHub 安装包 1.1.0](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.0/six_resource-1.1.0.zip) · [提交问题](https://github.com/006IDC/zjmf-v10-resource/issues/new) · [零零陆云计算](https://www.006idc.cn/)
+**[智简魔方应用市场（审核通过后可下载）](https://my.idcsmart.com/shop/shop_detail.html?id=2826)** · [GitHub 安装包 1.1.0](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.0/six_resource-1.1.0.zip) · [提交问题](https://github.com/006IDC/zjmf-v10-resource/issues/new) · [零零陆云计算](https://www.006idc.cn/)
 
 ## 安装和升级
 

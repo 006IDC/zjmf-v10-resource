@@ -1,0 +1,330 @@
+<div id="content" class="six-resource" v-cloak>
+  <com-config>
+    <t-card class="list-card-container">
+      <t-tabs v-model="tab" @change="changeTab">
+        <t-tab-panel value="summary" label="资源概览">
+          <div class="common-header top">
+            <t-space align="center">
+              <strong>本地资源</strong>
+              <span>机房 {{roomCount}} 个　机柜 {{rackCount}} 个</span>
+            </t-space>
+            <t-button theme="default" @click="loadSummary">刷新</t-button>
+          </div>
+          <t-alert
+            v-if="manage && ready && !roomCount && !summaryLoading"
+            message="先在机房管理中新增机房，再登记设备或生成 IP 地址。无需连接 DCIM。"
+          ></t-alert>
+          <t-table
+            row-key="label"
+            :data="stats"
+            :columns="statsColumns"
+            :loading="summaryLoading"
+            size="medium"
+            hover
+          ></t-table>
+          <div class="common-header top"><strong>网段使用情况</strong></div>
+          <t-table
+            row-key="segmentKey"
+            :data="segments"
+            :columns="segmentColumns"
+            :loading="summaryLoading"
+            size="medium"
+            hover
+          ></t-table>
+        </t-tab-panel>
+        <t-tab-panel value="ips" label="IP 管理">
+          <t-tabs v-model="ipTab" @change="changeSub">
+            <t-tab-panel value="local" label="本地 IP"></t-tab-panel>
+            <t-tab-panel value="ip" label="DCIM 同步 IP"></t-tab-panel>
+          </t-tabs>
+          <t-alert
+            v-if="ipTab==='ip'&&!configured"
+            message="尚未连接 DCIM。本地 IP 可独立登记，管理员可在系统设置中配置 DCIM。"
+          ></t-alert>
+        </t-tab-panel>
+        <t-tab-panel value="device" label="设备管理"></t-tab-panel>
+        <t-tab-panel value="rooms" label="机房管理">
+          <t-tabs v-model="roomTab" @change="changeSub">
+            <t-tab-panel value="room" label="机房"></t-tab-panel>
+            <t-tab-panel value="cabinet" label="机柜"></t-tab-panel>
+          </t-tabs>
+        </t-tab-panel>
+        <t-tab-panel value="fiber" label="光纤管理"></t-tab-panel>
+        <t-tab-panel value="vlan" label="VLAN 管理"></t-tab-panel>
+        <t-tab-panel value="log" label="操作记录"></t-tab-panel>
+        <t-tab-panel v-if="admin" value="settings" label="系统设置">
+          <div class="common-header top">
+            <t-alert
+              message="DCIM 为可选数据源。手动同步的 IP 仅供查询，更换地址或账号将清除旧缓存，不影响本地资源。"
+            ></t-alert>
+          </div>
+          <t-form label-width="130px" style="max-width: 680px">
+            <t-form-item label="同步状态">
+              {{lastSync ? "上次同步 " + lastSync : "尚未同步"}}，共 {{ipTotal}} 个 IP
+            </t-form-item>
+            <t-form-item label="DCIM 地址">
+              <t-input v-model.trim="settings.source" placeholder="https://example.com"></t-input>
+            </t-form-item>
+            <t-form-item label="API 用户名"><t-input v-model.trim="settings.username"></t-input></t-form-item>
+            <t-form-item label="API 密码">
+              <t-input
+                v-model="settings.password"
+                type="password"
+                autocomplete="new-password"
+                :placeholder="configured?'留空保持原密码':'请输入 API 密码'"
+              ></t-input>
+            </t-form-item>
+            <t-form-item>
+              <t-button :loading="saving" @click="saveSettings">保存设置</t-button>
+              <t-button v-if="configured" theme="default" :loading="syncing" @click="sync">
+                同步 DCIM IP
+              </t-button>
+              <t-button v-if="configured || ipTotal" theme="danger" variant="outline" @click="disconnectVisible=true">
+                解除连接
+              </t-button>
+            </t-form-item>
+          </t-form>
+        </t-tab-panel>
+      </t-tabs>
+      <template v-if="tab!=='summary'&&tab!=='settings'">
+        <div class="common-header top">
+          <t-space break-line size="small">
+            <t-button v-if="manage&&editableKind" @click="open(activeKind)">
+              新增{{kindName(activeKind)}}
+            </t-button>
+            <t-button v-if="admin&&activeKind==='ip'&&configured" :loading="syncing" @click="sync">
+              同步 IP
+            </t-button>
+            <t-button v-if="manage&&activeKind==='local'" theme="default" @click="generateVisible=true">
+              批量生成
+            </t-button>
+            <t-button v-if="canExcel(activeKind)" theme="default" @click="download(activeKind,true)">
+              下载模板
+            </t-button>
+            <t-button v-if="canExcel(activeKind)" theme="default" @click="chooseUpload(activeKind)">
+              导入
+            </t-button>
+            <t-button v-if="excel&&exportableKind" theme="default" @click="download(activeKind,false)">
+              导出
+            </t-button>
+          </t-space>
+          <t-space break-line size="small">
+            <t-input
+              v-model.trim="filters[activeKind].keyword"
+              :placeholder="hints[activeKind]"
+              style="width: 208px"
+              clearable
+              @keypress.enter.native="search(activeKind)"
+            ></t-input>
+            <t-select
+              v-if="states[activeKind].length"
+              style="width: 118px"
+              v-model="filters[activeKind].state"
+              placeholder="全部状态"
+              clearable
+              @change="search(activeKind)"
+            >
+              <t-option v-for="s in states[activeKind]" :key="s" :value="s" :label="s"></t-option>
+            </t-select>
+            <t-button @click="search(activeKind)">查询</t-button>
+          </t-space>
+        </div>
+        <t-table
+          :key="activeKind"
+          row-key="id"
+          :data="rows[activeKind]"
+          :columns="columnsFor(activeKind)"
+          :loading="loading[activeKind]"
+          size="medium"
+          hover
+        >
+          <template #addresscell="{row}">
+            <div>{{row.ip}}</div><div v-if="row.segment">{{row.segment}}</div>
+          </template>
+          <template #locationcell="{row}">
+            <div>{{row.room}}</div><div v-if="row.device">{{row.device}}</div>
+          </template>
+          <template #assetcell="{row}">
+            <div>{{row.code}}</div><div>{{row.type}}</div>
+          </template>
+          <template #rackcell="{row}">
+            <div>{{row.room}}</div>
+            <div v-if="row.cabinet">{{row.cabinet}} · U{{row.unit}}{{Number(row.height)>1?'–'+(Number(row.unit)+Number(row.height)-1):''}}</div>
+            <div v-else>未上架 · {{row.height}}U</div>
+          </template>
+          <template #startcell="{row}">
+            <div v-if="row.start_device">{{row.start_device}}</div><div>{{row.start_point}}</div>
+          </template>
+          <template #endcell="{row}">
+            <div v-if="row.end_device">{{row.end_device}}</div><div>{{row.end_point}}</div>
+          </template>
+          <template #owner="{row}">
+            <div v-if="row.owner" :title="row.owner">
+              <div>{{row.owner.split(" · ")[0]}}</div><div style="white-space: normal">{{row.owner.split(" · ").slice(1).join(" · ")}}</div>
+            </div>
+            <span v-else>—</span>
+          </template>
+          <template #state="{row}">
+            <t-tag :theme="stateTheme(row.state)" variant="light">{{row.state}}</t-tag>
+          </template>
+          <template #op="{row}">
+            <t-button
+              v-if="canAssign(activeKind,row)"
+              theme="default"
+              size="small"
+              variant="text"
+              @click="openAssign(activeKind,row)"
+            >
+              分配
+            </t-button>
+            <t-button
+              v-if="canRelease(activeKind,row)"
+              theme="default"
+              size="small"
+              variant="text"
+              @click="openRelease(activeKind,row)"
+            >
+              回收
+            </t-button>
+            <t-button
+              v-if="manage&&editableKind&&!row.host_id && !(row.state==='在用' && ['local','device'].includes(activeKind))"
+              theme="default"
+              size="small"
+              variant="text"
+              @click="open(activeKind,row)"
+            >
+              编辑
+            </t-button>
+            <t-button
+              v-if="manage&&editableKind&&!row.host_id && !(row.state==='在用' && ['local','device'].includes(activeKind))"
+              theme="danger"
+              size="small"
+              variant="text"
+              @click="askRemove(activeKind,row)"
+            >
+              删除
+            </t-button>
+          </template>
+        </t-table>
+        <div class="bottom-box">
+          <com-pagination
+            v-if="counts[activeKind]"
+            :total="counts[activeKind]"
+            :page="filters[activeKind].page"
+            :limit="filters[activeKind].limit"
+            @page-change="page(activeKind,$event)"
+          ></com-pagination>
+        </div>
+      </template>
+    </t-card>
+    <t-dialog
+      :visible.sync="editorVisible"
+      :header="(editor.id?'编辑':'新增')+kindName(editorKind)"
+      :footer="false"
+      width="650px"
+    >
+      <t-form label-width="115px">
+        <t-form-item v-for="field in editorFields" :key="field.key" :label="field.label">
+          <t-select
+            v-if="field.options"
+            filterable
+            @change="editorChanged(field.key)"
+            v-model="editor[field.key]"
+            clearable
+            :placeholder="field.placeholder||'请选择'"
+          >
+            <t-option
+              v-for="o in field.options"
+              :key="o.id||o"
+              :value="o.value===undefined?(o.id===undefined?o:o.id):o.value"
+              :label="o.label||o"
+            ></t-option>
+          </t-select>
+          <t-textarea
+            v-else-if="field.key==='note'"
+            v-model.trim="editor[field.key]"
+            :maxlength="255"
+          ></t-textarea>
+          <t-input v-else v-model.trim="editor[field.key]" :placeholder="field.placeholder||''"></t-input>
+        </t-form-item>
+        <t-form-item>
+          <t-button :loading="saving" @click="save">保存</t-button>
+          <t-button theme="default" @click="editorVisible=false">取消</t-button>
+        </t-form-item>
+      </t-form>
+    </t-dialog>
+    <t-dialog :visible.sync="disconnectVisible" header="解除 DCIM 连接" theme="warning">
+      <p>解除后清除 API 配置和同步缓存，保留全部本地台账。确定解除连接？</p>
+      <template slot="footer">
+        <t-button theme="danger" :loading="saving" @click="disconnect">确认解除</t-button>
+        <t-button theme="default" @click="disconnectVisible=false">取消</t-button>
+      </template>
+    </t-dialog>
+    <t-dialog :visible.sync="removeVisible" theme="danger" header="确认删除">
+      <p>确定删除 {{removeTarget.label}}？</p>
+      <template slot="footer">
+        <t-button theme="danger" :loading="saving" @click="remove">删除</t-button>
+        <t-button theme="default" @click="removeVisible=false">取消</t-button>
+      </template>
+    </t-dialog>
+    <t-dialog
+      :visible.sync="assignmentVisible"
+      :header="assignment.release?'回收资源':'分配资源'"
+      :footer="false"
+    >
+      <t-form label-width="100px">
+        <t-form-item label="当前资源">{{assignment.label}}</t-form-item>
+        <t-form-item v-if="assignment.release" label="当前归属">{{assignment.owner}}</t-form-item>
+        <t-form-item v-if="!assignment.release" label="搜索产品">
+          <t-input
+            v-model.trim="hostKeyword"
+            placeholder="输入产品编号或名称"
+            @keypress.enter.native="searchHosts"
+          ></t-input>
+          <t-button @click="searchHosts">查询</t-button>
+        </t-form-item>
+        <t-form-item v-if="!assignment.release" label="选择产品">
+          <t-select v-model="assignment.host_id">
+            <t-option
+              v-for="h in hosts"
+              :key="h.id"
+              :value="h.id"
+              :label="'#'+h.id+' · '+(h.name||h.product_name)+' · '+(h.client_name||'客户')+' #'+h.client_id"
+            ></t-option>
+          </t-select>
+        </t-form-item>
+        <t-form-item label="登记范围">仅更新台账，其他资源、产品配置及账单保持不变。</t-form-item>
+        <t-form-item label="备注"><t-textarea v-model.trim="assignment.note"></t-textarea></t-form-item>
+        <t-form-item>
+          <t-button :loading="saving" @click="submitAssignment">
+            {{assignment.release?'确认回收':'确认分配'}}
+          </t-button>
+          <t-button theme="default" @click="assignmentVisible=false">取消</t-button>
+        </t-form-item>
+      </t-form>
+    </t-dialog>
+    <t-dialog :visible.sync="generateVisible" header="批量生成本地 IP" :footer="false">
+      <t-form label-width="105px">
+        <t-form-item label="生成范围">
+          支持 /20 至 /32，/30 及更大的地址块会跳过网络地址和广播地址。
+        </t-form-item>
+        <t-form-item label="IPv4 网段">
+          <t-input v-model.trim="generator.cidr" placeholder="例如 192.0.2.0/24"></t-input>
+        </t-form-item>
+        <t-form-item label="机房">
+          <t-select v-model="generator.room" clearable>
+            <t-option v-for="o in options.rooms" :key="o.id" :value="o.label" :label="o.label"></t-option>
+          </t-select>
+        </t-form-item>
+        <t-form-item label="VLAN"><t-input v-model.trim="generator.vlan"></t-input></t-form-item>
+        <t-form-item label="备注"><t-textarea v-model.trim="generator.note"></t-textarea></t-form-item>
+        <t-form-item>
+          <t-button :loading="saving" @click="generate">生成</t-button>
+          <t-button theme="default" @click="generateVisible=false">取消</t-button>
+        </t-form-item>
+      </t-form>
+    </t-dialog>
+    <input ref="upload" type="file" accept=".xlsx" hidden @change="upload" />
+  </com-config>
+</div>
+<script src="/plugins/addon/six_resource/template/admin/js/six_resource.js?v=1.1.0-3"></script>

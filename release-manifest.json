@@ -1,0 +1,133 @@
+{
+  "component": "SixResource",
+  "version": "1.1.0",
+  "schema_version": 1,
+  "base_commit": "63aa994a250536e4f5e1b903d07a2d9b6dc59801",
+  "variants": {
+    "upgrade": {
+      "root": "public/plugins",
+      "entries": {
+        "addon/six_resource/SixResource.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/SixResource.php",
+          "mode": "0644",
+          "sha256": "edc18d6c9b14d576b86ef1e6f402850a40c0036ed4593e6b194f8020d4bfb8a0"
+        },
+        "addon/six_resource/auth.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/auth.php",
+          "mode": "0644",
+          "sha256": "92db92fd5fe4b60045cbe3bab8414505a4076a84550bb9ec6f66b30b329068b1"
+        },
+        "addon/six_resource/config.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/config.php",
+          "mode": "0644",
+          "sha256": "010f5766f57de793fcd4ba7bac708fba15c443730bf9b6e8e92084bd021ea2a0"
+        },
+        "addon/six_resource/controller/AdminController.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/controller/AdminController.php",
+          "mode": "0644",
+          "sha256": "c64a976775cbb652a8e06ab4893af6b0c4349d593103c3f256a329a299c609d2"
+        },
+        "addon/six_resource/lang/zh-cn.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/lang/zh-cn.php",
+          "mode": "0644",
+          "sha256": "f0c52dbe2fa5febc9581c9e2c2f2460a31c3ca4da9fabb29fa7f134dfb9e257b"
+        },
+        "addon/six_resource/logic/Address.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Address.php",
+          "mode": "0644",
+          "sha256": "3ebefba94cc795c79f474d217e491d228faf25101197aa4d68bcd59d5aeb9ed2"
+        },
+        "addon/six_resource/logic/Allocation.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Allocation.php",
+          "mode": "0644",
+          "sha256": "bdc993c021d426d1eb553e0c5531c5cbfddf92febf6811fa49d7250b462ed26f"
+        },
+        "addon/six_resource/logic/Catalog.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Catalog.php",
+          "mode": "0644",
+          "sha256": "6033a3efb6693aac1632fc7b0ffc6df3148ea17ed42410eb220dbe62169948c2"
+        },
+        "addon/six_resource/logic/Dcim.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Dcim.php",
+          "mode": "0644",
+          "sha256": "774706ce179f050bf8e4a1fa474e923b6f2c0ffb3428b002c51e8ae38b387c2a"
+        },
+        "addon/six_resource/logic/Inventory.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Inventory.php",
+          "mode": "0644",
+          "sha256": "5914d4af6af6219e100604c8eb19ce8d70072f61ca0c6dedf6d650b4d7d8cd45"
+        },
+        "addon/six_resource/logic/Register.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Register.php",
+          "mode": "0644",
+          "sha256": "53b9217b215517d02a7c5f206c961211f65ed932fdf966c95ebb435697452cec"
+        },
+        "addon/six_resource/logic/Schema.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Schema.php",
+          "mode": "0644",
+          "sha256": "e7e185a81a65e009451de409aa1f2e2bf9df2adfd520fff2ac253f12831ce9cf"
+        },
+        "addon/six_resource/logic/Sheets.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Sheets.php",
+          "mode": "0644",
+          "sha256": "2ca3d439b875731cd370ff8f5a2b30450a7ad85c2e49050d1de2ba7c96660acd"
+        },
+        "addon/six_resource/logic/Vault.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Vault.php",
+          "mode": "0644",
+          "sha256": "69499135ec4d053cc37d42e8cc66924d7513fa8be8d74208bbe9ff42d524a64e"
+        },
+        "addon/six_resource/logic/Workbook.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/logic/Workbook.php",
+          "mode": "0644",
+          "sha256": "90f4962852cbaf97669411d26952711ce2f664dd76ba9e67e12b00099b42f3db"
+        },
+        "addon/six_resource/route.php": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/route.php",
+          "mode": "0644",
+          "sha256": "30b43ae7a0af9cd72e6412c07e6391f5832d5a7751d0ade1bd32d8679a90bae8"
+        },
+        "addon/six_resource/template/admin/index.html": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/template/admin/index.html",
+          "mode": "0644",
+          "sha256": "030d381a005502b1d21a00b4da3439bd9ceae00650f82fad18b8d56b94f06cd9"
+        },
+        "addon/six_resource/template/admin/js/six_resource.js": {
+          "source": "overlay",
+          "source_path": "public/plugins/addon/six_resource/template/admin/js/six_resource.js",
+          "mode": "0644",
+          "sha256": "fa0f3975fd4399f3fcc938a0faadf65eb26403b9a35788dabd7741b6012feb0b"
+        }
+      },
+      "zip": {
+        "timestamp": [
+          2026,
+          12,
+          15,
+          0,
+          0,
+          0
+        ],
+        "compression": "store",
+        "level": 0
+      }
+    }
+  }
+}

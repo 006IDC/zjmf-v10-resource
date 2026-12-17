@@ -4,11 +4,11 @@
 
 适用于智简魔方业务系统 V10 10.7.5。可独立使用，无需购买 DCIM。分配仅登记归属，不向设备下发配置，产品终止后需手动回收。
 
-**[智简魔方应用市场（审核通过后可下载）](https://my.idcsmart.com/shop/shop_detail.html?id=2826)** · [GitHub 安装包 1.1.0](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.0/six_resource-1.1.0.zip) · [提交问题](https://github.com/006IDC/zjmf-v10-resource/issues/new) · [零零陆云计算](https://www.006idc.cn/)
+**[智简魔方应用市场（审核通过后可下载）](https://my.idcsmart.com/shop/shop_detail.html?id=2826)** · [GitHub 安装包 1.1.1](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.1/six_resource-1.1.1.zip) · [提交问题](https://github.com/006IDC/zjmf-v10-resource/issues/new) · [零零陆云计算](https://www.006idc.cn/)
 
 ## 安装和升级
 
-1. 使用符合 V10 要求的 64 位 PHP 7.4 或更高版本，启用 OpenSSL、JSON、mbstring、ctype、zip 和 DOM。仅连接 DCIM 时需要 cURL。先备份数据库和原插件目录。
+1. 使用符合 V10 要求的 64 位 PHP 7.3 或更高版本，启用 OpenSSL、JSON、mbstring、ctype、zip 和 DOM。仅连接 DCIM 时需要 cURL。先备份数据库和原插件目录。
 2. 将安装包解压到站点 `public/plugins/`，确认存在 `addon/six_resource/SixResource.php`。使用源码包时只部署其中的插件子目录。
 3. 在后台应用管理安装并启用。已有 1.0.0 的站点覆盖插件文件后执行本地升级，保留连接信息、同步缓存和旧台账，自动从光纤、VLAN 补录机房。升级后检查角色权限。
 4. 给相关角色分配「查看资源管理」，按职责加授「维护本地资源」「分配及回收资源」「导入导出资源」「配置 DCIM 和同步 IP」。导入另需维护权限。分配和回收还需要 V10 产品列表权限，缺少该权限时隐藏客户和产品归属。台账按全站共享，仅授权给有权接触相应资料的管理员。
@@ -38,4 +38,4 @@
 
 ## 本地校验
 
-在仓库根目录执行 `python3 tests/package.py /path/to/six_resource-1.1.0.zip`，使用 PHP、Node.js、Python 3 核对安装包和离线测试。DCIM 联调使用本地 HTTPS 模拟接口，尚未使用真实机房账号验证。
+在仓库根目录执行 `python3 tests/package.py /path/to/six_resource-1.1.1.zip`，使用 PHP、Node.js、Python 3 核对安装包和离线测试。DCIM 联调使用本地 HTTPS 模拟接口，尚未使用真实机房账号验证。

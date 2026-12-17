@@ -8,8 +8,8 @@ ensure(count($ips)===254 && reset($ips)==='203.0.113.1' && end($ips)==='203.0.11
 ensure(Address::expand('192.0.2.6/31')===['192.0.2.6','192.0.2.7']);
 ensure(Address::expand('192.0.2.1/32')===['192.0.2.1']);
 ensure(Address::normalize('2001:db8:0:0:0::1')==='2001:db8::1');
-foreach ([fn()=>Address::expand('10.0.0.1/24'),fn()=>Address::expand('10.0.0.0/8'),
-    fn()=>Address::segment('192.0.2.8','192.0.2.0/30'),fn()=>Address::normalize('not-an-ip')] as $invalid) {
+foreach ([static function () { return Address::expand('10.0.0.1/24'); },static function () { return Address::expand('10.0.0.0/8'); },
+    static function () { return Address::segment('192.0.2.8','192.0.2.0/30'); },static function () { return Address::normalize('not-an-ip'); }] as $invalid) {
     try { $invalid(); throw new Exception('invalid IP accepted'); } catch (InvalidArgumentException $ok) {}
 }
 echo "PASS standalone IPv4 ranges, IPv6 normalization, mismatched network rejection\n";

@@ -139,7 +139,7 @@ final class Catalog
 
     public static function save(array $p): array
     {
-        return Db::transaction(static fn()=>Register::save($p));
+        return Db::transaction(static function () use ($p) { return Register::save($p); });
     }
 
     public static function remove(array $p): void
@@ -157,7 +157,7 @@ final class Catalog
             $duplicate=$table->whereIn('ip',$ips)->value('ip');
             if ($duplicate) throw new Invalid("地址 $duplicate 已存在，本次未添加");
             foreach (array_chunk($ips,250) as $chunk) {
-                $rows=array_map(static fn($ip)=>['ip'=>$ip]+$item,$chunk);
+                $rows=array_map(static function ($ip) use ($item) { return ['ip'=>$ip]+$item; },$chunk);
                 self::table('local')->insertAll($rows);
             }
             $count=count($ips);

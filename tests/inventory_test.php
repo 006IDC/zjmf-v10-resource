@@ -11,7 +11,7 @@ putenv('SIX_RESOURCE_KEY='.bin2hex(random_bytes(20)));
 $v=['password'=>bin2hex(random_bytes(22))];
 verify(Vault::open(Vault::seal($v))===$v);
 verify(Dcim::address('https://example.org:8443/dcim/')==='https://example.org:8443/dcim');
-foreach (['http://example.org','https://user:pass@example.org','https://example.org/?a=x'] as $url) reject(fn()=>Dcim::address($url));
+foreach (['http://example.org','https://user:pass@example.org','https://example.org/?a=x'] as $url) reject(static function () use ($url) { return Dcim::address($url); });
 $sample=static function ($action,$p) {
     if ($action==='ipsListing') return ['listing'=>[['id'=>3,'housename'=>'上海','vlan'=>10]],'sum'=>1];
     verify($action==='ipListing' && $p['ipsid']===3);
@@ -20,10 +20,10 @@ $sample=static function ($action,$p) {
 };
 $ips=Dcim::inventory($sample);
 verify(array_column($ips,'state')===['已使用','空闲','故障'] && $ips[0]['vlan']==='10');
-reject(fn()=>Dcim::inventory(fn()=>['listing'=>[],'sum'=>1]));
-reject(fn()=>Dcim::inventory(fn()=>['listing'=>[['id'=>1]],'sum'=>2]));
+reject(static function () { return Dcim::inventory(static function () { return ['listing'=>[],'sum'=>1]; }); });
+reject(static function () { return Dcim::inventory(static function () { return ['listing'=>[['id'=>1]],'sum'=>2]; }); });
 $p=['kind'=>'vlan','name'=>'测试','room'=>'A','state'=>'预留'];
 verify(Inventory::item($p+['vlan'=>4094])['vlan']==='4094');
-foreach (['','1.1',-1,0,4095] as $n) reject(fn()=>Inventory::item($p+['vlan'=>$n]));
-reject(fn()=>Inventory::item(['kind'=>'ip']));
+foreach (['','1.1',-1,0,4095] as $n) reject(static function () use ($p,$n) { return Inventory::item($p+['vlan'=>$n]); });
+reject(static function () { return Inventory::item(['kind'=>'ip']); });
 echo "PASS IP pagination, incomplete response, state, vault, HTTPS, VLAN, read-only IP\n";

@@ -2,7 +2,8 @@
 namespace addon\six_resource\controller;
 
 use app\event\controller\PluginAdminBaseController;
-use app\admin\model\{PluginModel,AuthRuleModel};
+use app\admin\model\PluginModel;
+use app\admin\model\AuthRuleModel;
 use InvalidArgumentException;
 
 class AdminController extends PluginAdminBaseController
@@ -15,7 +16,9 @@ class AdminController extends PluginAdminBaseController
                 return json(['status'=>403,'msg'=>'请检查登录和插件启用状态']);
             }
             $rules=$uid===1 ? [] : (new AuthRuleModel())->getAdminAuthRule($uid);
-            $can=static fn($method)=>$uid===1 || in_array(self::class.'::'.$method,$rules,true);
+            $can=static function ($method) use ($uid,$rules) {
+                return $uid===1 || in_array(self::class.'::'.$method,$rules,true);
+            };
             $host=$uid===1 || in_array('app\\admin\\controller\\HostController::hostList',$rules,true);
             if (!$can($action) || !$can('setup') || ($action==='upload' && !$can('save')) ||
                 (in_array($action,['allocate','release'],true) && !$host)) return json(['status'=>403,'msg'=>'无权进行此操作']);

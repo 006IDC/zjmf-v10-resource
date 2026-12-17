@@ -8,8 +8,8 @@ for p in git('ls-files','public/plugins/addon/six_resource').decode().splitlines
     entries[p[len('public/plugins/'):]]={'source':'overlay','source_path':p,'mode':'0644',
         'sha256':hashlib.sha256(git('show',':'+p)).hexdigest()}
 assert entries and 'addon/six_resource/SixResource.php' in entries
-spec={'component':'SixResource','version':'1.1.0','schema_version':1,
-    'base_commit':'63aa994a250536e4f5e1b903d07a2d9b6dc59801',
+spec={'component':'SixResource','version':'1.1.1','schema_version':1,
+    'base_commit':git('rev-list','--max-parents=0','HEAD').decode().strip(),
     'variants':{'upgrade':{'root':'public/plugins','entries':entries,'zip':{
-        'timestamp':[2026,12,15,0,0,0],'compression':'store','level':0}}}}
+        'timestamp':[2026,12,17,0,0,0],'compression':'store','level':0}}}}
 Path('release-manifest.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n')

@@ -42,9 +42,13 @@ final class Workbook
             $doc=self::BASE.'officeDocument/2006/relationships';
             $sheet='<worksheet xmlns="'.$ss.'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><sheetData>';
             $n=1;
-            foreach ([array_values($columns),...array_map(static function ($r) use ($columns) {
-                return array_map(static function ($k) use ($r) {return $r[$k]??'';},array_keys($columns));
-            },$rows)] as $values) {
+            $valuesByRow=[array_values($columns)];
+            foreach ($rows as $row) {
+                $values=[];
+                foreach ($columns as $key=>$label) $values[]=$row[$key]??'';
+                $valuesByRow[]=$values;
+            }
+            foreach ($valuesByRow as $values) {
                 $sheet.='<row r="'.$n.'">';
                 foreach ($values as $i=>$v) $sheet.=self::cell($i,$n,$v);
                 $sheet.='</row>';$n++;

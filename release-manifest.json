@@ -1,8 +1,8 @@
 {
   "component": "SixResource",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "schema_version": 1,
-  "base_commit": "63aa994a250536e4f5e1b903d07a2d9b6dc59801",
+  "base_commit": "19fbd019773062487574a4f253afbf756d8d1b03",
   "variants": {
     "upgrade": {
       "root": "public/plugins",
@@ -11,7 +11,7 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/SixResource.php",
           "mode": "0644",
-          "sha256": "edc18d6c9b14d576b86ef1e6f402850a40c0036ed4593e6b194f8020d4bfb8a0"
+          "sha256": "4f768df2c5e1a1b573390dc84b5a795f228d4e886c64ec67637b47652b5fbe16"
         },
         "addon/six_resource/auth.php": {
           "source": "overlay",
@@ -29,7 +29,7 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/controller/AdminController.php",
           "mode": "0644",
-          "sha256": "c64a976775cbb652a8e06ab4893af6b0c4349d593103c3f256a329a299c609d2"
+          "sha256": "bc086ddf4e91e99fb5e66f8bba1ceae3ea9eb050a42b000cea4cfce0e995c74c"
         },
         "addon/six_resource/lang/zh-cn.php": {
           "source": "overlay",
@@ -53,7 +53,7 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/logic/Catalog.php",
           "mode": "0644",
-          "sha256": "6033a3efb6693aac1632fc7b0ffc6df3148ea17ed42410eb220dbe62169948c2"
+          "sha256": "27d18657119d9af01a12349f388bc4593a77b9b3b52f064d9acf42fac36ffbfa"
         },
         "addon/six_resource/logic/Dcim.php": {
           "source": "overlay",
@@ -95,19 +95,19 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/logic/Workbook.php",
           "mode": "0644",
-          "sha256": "90f4962852cbaf97669411d26952711ce2f664dd76ba9e67e12b00099b42f3db"
+          "sha256": "8e71099974090a04bb17e4eae365e35cdfab5bd0a4a05e04a14fbf042b03d1f8"
         },
         "addon/six_resource/route.php": {
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/route.php",
           "mode": "0644",
-          "sha256": "30b43ae7a0af9cd72e6412c07e6391f5832d5a7751d0ade1bd32d8679a90bae8"
+          "sha256": "c9d3de94b68f75b977941725d737b73e16b6becfad1741de27432bda010a345c"
         },
         "addon/six_resource/template/admin/index.html": {
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/template/admin/index.html",
           "mode": "0644",
-          "sha256": "030d381a005502b1d21a00b4da3439bd9ceae00650f82fad18b8d56b94f06cd9"
+          "sha256": "090e77df47283c0e568befcc849584c211fcb9f95444dde5f88d911e7e2a0bec"
         },
         "addon/six_resource/template/admin/js/six_resource.js": {
           "source": "overlay",
@@ -120,7 +120,7 @@
         "timestamp": [
           2026,
           12,
-          15,
+          17,
           0,
           0,
           0

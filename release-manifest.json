@@ -1,8 +1,8 @@
 {
   "component": "SixResource",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "schema_version": 1,
-  "base_commit": "19fbd019773062487574a4f253afbf756d8d1b03",
+  "base_commit": "6a5055ed3d65ffdef1788f1403fa728a2bc1bc4f",
   "variants": {
     "upgrade": {
       "root": "public/plugins",
@@ -11,7 +11,7 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/SixResource.php",
           "mode": "0644",
-          "sha256": "4f768df2c5e1a1b573390dc84b5a795f228d4e886c64ec67637b47652b5fbe16"
+          "sha256": "203d18bccc2c1f08aca24a3bd07129bf31078d8f4c930d83fe8c73f29070b495"
         },
         "addon/six_resource/auth.php": {
           "source": "overlay",
@@ -107,22 +107,22 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/template/admin/index.html",
           "mode": "0644",
-          "sha256": "090e77df47283c0e568befcc849584c211fcb9f95444dde5f88d911e7e2a0bec"
+          "sha256": "258fc8f5390fb42884a95be82fc82b441ee911074f21a2b6ecf94d095278a47e"
         },
         "addon/six_resource/template/admin/js/six_resource.js": {
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/template/admin/js/six_resource.js",
           "mode": "0644",
-          "sha256": "fa0f3975fd4399f3fcc938a0faadf65eb26403b9a35788dabd7741b6012feb0b"
+          "sha256": "41b6b2b3dc63cd8610944ccd9e736446eeae4db05d0af7c0dc3204ed36c4ced9"
         }
       },
       "zip": {
         "timestamp": [
           2026,
           12,
-          17,
-          0,
-          0,
+          27,
+          13,
+          14,
           0
         ],
         "compression": "store",

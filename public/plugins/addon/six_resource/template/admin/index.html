@@ -278,6 +278,7 @@
         <t-form-item v-if="!assignment.release" label="搜索产品">
           <t-input
             v-model.trim="hostKeyword"
+            @input="resetHosts"
             placeholder="输入产品编号或名称"
             @keypress.enter.native="searchHosts"
           ></t-input>
@@ -327,4 +328,4 @@
     <input ref="upload" type="file" accept=".xlsx" hidden @change="upload" />
   </com-config>
 </div>
-<script src="/plugins/addon/six_resource/template/admin/js/six_resource.js?v=1.1.1"></script>
+<script src="/plugins/addon/six_resource/template/admin/js/six_resource.js?v=1.1.2"></script>

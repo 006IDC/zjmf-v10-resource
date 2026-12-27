@@ -1,12 +1,14 @@
 # 智简魔方 V10 · 零零陆资源管理
 
-> 1.1.2 内部候选，尚未发布。重新查询产品时清空旧选择，忽略迟到的结果。查询失败后请重试并重新选定产品。
+> 1.1.2 版。重新搜索产品时清空旧选择，忽略迟到的搜索结果，避免将资源分配给上一次选择的产品。查询失败后请重试并重新选定产品。
 
 在一个后台管理 IP、设备、机房、机柜、光纤和 VLAN。可从 Excel 批量导入台账，把空闲 IP 或设备分配给 V10 产品，按客户查归属、按网段看余量。
 
 适用于智简魔方业务系统 V10 10.7.5。可独立使用，无需购买 DCIM。分配仅登记归属，不向设备下发配置，产品终止后需手动回收。
 
-试装包为 `six_resource-1.1.2.zip`。仅限隔离站，安装及恢复步骤见随包说明。
+[下载安装包](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.2/six_resource-1.1.2.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-resource/releases/download/v1.1.2/SHA256SUMS.txt) · [应用市场](https://my.idcsmart.com/shop/shop_detail.html?id=2826)
+
+已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，在副本验证同标识 1.1.1 的本地升级。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。
 
 ## 安装和升级
 
@@ -42,4 +44,4 @@
 
 ## 本地校验
 
-在仓库根目录执行 `python3 tests/package.py /path/to/six_resource-1.1.2.zip`，使用 PHP、Node.js、Python 3 核对安装包和离线测试。DCIM 联调使用本地 HTTPS 模拟接口，尚未使用真实机房账号验证。
+在仓库根目录执行 `python3 tests/package.py /path/to/six_resource-1.1.2.zip`，使用 PHP、Node.js、Python 3 核对安装包和离线测试。

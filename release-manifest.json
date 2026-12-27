@@ -107,7 +107,7 @@
           "source": "overlay",
           "source_path": "public/plugins/addon/six_resource/template/admin/index.html",
           "mode": "0644",
-          "sha256": "258fc8f5390fb42884a95be82fc82b441ee911074f21a2b6ecf94d095278a47e"
+          "sha256": "49159f9c4b2d6dcf705ed98258b93731e72fc666a3bb6ac9b5dc95837ca52964"
         },
         "addon/six_resource/template/admin/js/six_resource.js": {
           "source": "overlay",
@@ -122,7 +122,7 @@
           12,
           27,
           13,
-          14,
+          51,
           0
         ],
         "compression": "store",

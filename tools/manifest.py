@@ -11,5 +11,5 @@ assert entries and 'addon/six_resource/SixResource.php' in entries
 spec={'component':'SixResource','version':'1.1.2','schema_version':1,
     'base_commit':'6a5055ed3d65ffdef1788f1403fa728a2bc1bc4f',
     'variants':{'upgrade':{'root':'public/plugins','entries':entries,'zip':{
-        'timestamp':[2026,12,27,13,14,0],'compression':'store','level':0}}}}
+        'timestamp':[2026,12,27,13,51,0],'compression':'store','level':0}}}}
 Path('release-manifest.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2)+'\n')

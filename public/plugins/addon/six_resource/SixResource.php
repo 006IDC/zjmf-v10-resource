@@ -6,7 +6,7 @@ use addon\six_resource\logic\Inventory;
 class SixResource extends \app\common\lib\Plugin
 {
     public $info = [
-        'name'=>'SixResource', 'title'=>'资源管理', 'author'=>'006IDC', 'version'=>'1.1.1',
+        'name'=>'SixResource', 'title'=>'资源管理', 'author'=>'006IDC', 'version'=>'1.1.2',
         'description'=>'独立管理 IP、设备、机房、光纤和 VLAN，关联客户产品并记录分配和回收。可选同步 DCIM。卸载保留台账，清除同步配置与 IP 缓存。'
     ];
 

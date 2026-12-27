@@ -1,3 +1,21 @@
+<style>
+@media (max-width: 720px) {
+  .six-resource#content, .six-resource .list-card-container, .six-resource .t-tabs,
+  .six-resource .t-tabs__content, .six-resource .t-tab-panel, .six-resource .t-card__body {
+    min-width: 0; max-width: 100%; box-sizing: border-box;
+  }
+  .six-resource#content { width: 100%; }
+  .six-resource .t-card__body { padding: 12px; }
+  .six-resource .t-tabs__nav, .six-resource .t-table, .six-resource .t-table__content,
+  .six-resource .bottom-box, .six-resource .t-tabs__content {
+    max-width: 100%; overflow-x: auto;
+  }
+  .six-resource .common-header, .six-resource .t-space { flex-wrap: wrap; gap: 8px; max-width: 100%; }
+  body:has(.six-resource) .t-dialog { max-width: calc(100vw - 24px); box-sizing: border-box; padding: 16px; }
+  body:has(.six-resource) .t-dialog__body { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+  body:has(.six-resource) .t-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+}
+</style>
 <div id="content" class="six-resource" v-cloak>
   <com-config>
     <t-card class="list-card-container">
@@ -278,6 +296,7 @@
         <t-form-item v-if="!assignment.release" label="搜索产品">
           <t-input
             v-model.trim="hostKeyword"
+            @input="resetHosts"
             placeholder="输入产品编号或名称"
             @keypress.enter.native="searchHosts"
           ></t-input>
@@ -327,4 +346,4 @@
     <input ref="upload" type="file" accept=".xlsx" hidden @change="upload" />
   </com-config>
 </div>
-<script src="/plugins/addon/six_resource/template/admin/js/six_resource.js?v=1.1.1"></script>
+<script src="/plugins/addon/six_resource/template/admin/js/six_resource.js?v=1.1.2"></script>

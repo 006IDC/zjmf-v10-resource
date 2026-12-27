@@ -155,6 +155,8 @@
           assignment: {},
           hosts: [],
           hostKeyword: "",
+          hostSearchSeq: 0,
+          hostResultsFor: null,
           generateVisible: false,
           generator: { cidr: "", room: "", vlan: "", note: "" },
           uploadKind: "local",
@@ -489,11 +491,12 @@
             note: "",
             release: false,
           };
-          this.hosts = [];
+          this.resetHosts();
           this.hostKeyword = "";
           this.assignmentVisible = true;
         },
         openRelease(k, r) {
+          this.resetHosts();
           this.assignment = {
             label: r.ip || r.code,
             owner: r.owner,
@@ -505,22 +508,38 @@
           };
           this.assignmentVisible = true;
         },
+        resetHosts() {
+          this.hostSearchSeq++;
+          this.hostResultsFor = null;
+          this.hosts = [];
+          if (!this.assignment.release) this.assignment.host_id = "";
+        },
         async searchHosts() {
+          if (!this.assignmentVisible || this.assignment.release || this.saving) return;
+          this.resetHosts();
+          const seq = this.hostSearchSeq, keyword = this.hostKeyword;
+          const current = () => this.assignmentVisible && !this.assignment.release &&
+            seq === this.hostSearchSeq && keyword === this.hostKeyword;
           try {
-            let r = await Axios.get("/host", { params: { keywords: this.hostKeyword, page: 1, limit: 20 } });
-            this.assignment.host_id = "";
+            const r = await Axios.get("/host", { params: { keywords: keyword, page: 1, limit: 20 } });
+            if (!current()) return;
+            if (Number(r.data?.status) !== 200) throw Error(r.data?.msg || "产品查询失败");
             this.hosts = (r.data?.data?.list || []).filter((h) =>
               ["Pending", "Active", "Grace", "Suspended", "Failed"].includes(h.status),
             );
+            this.hostResultsFor = keyword;
             if (!this.hosts.length) this.$message.warning("没有找到可分配的产品");
           } catch (e) {
-            this.error(e);
+            if (current()) this.error(e);
           }
         },
         async submitAssignment() {
           if (!this.assign || this.saving) return;
           let a = this.assignment;
-          if (!a.release && !a.host_id) return this.$message.warning("请选择产品");
+          if (!a.release && (!a.host_id || this.hostResultsFor !== this.hostKeyword ||
+              !this.hosts.some((h) => h.id === a.host_id))) {
+            return this.$message.warning("请查询并选择当前产品");
+          }
           this.saving = true;
           try {
             let h = this.hosts.find((x) => x.id === a.host_id);
